@@ -1,0 +1,52 @@
+# cad2bim-task002
+
+CAD → IFC 任务 002 的数据与评分快照：输入图纸、参考占用点云，
+以及与其它同类任务共享的几何公平性工具和评分脚本。
+这是任务工作区快照，不是稳定发布的工具。
+
+## 文件清单
+
+| 文件 | 说明 |
+| --- | --- |
+| `structure002.dxf` | 任务 002 的输入图纸（约 28 MB） |
+| `clouds002.npz` | 参考模型八类语义（梁/板/柱/墙/门/窗/楼梯/栏杆）占用点云（约 57 MB） |
+| `apertures002.npz` | 门窗洞口归一化数据，评分时与参考点云配套使用 |
+| `fairness002.py` | 八类 CAD-to-IFC 任务共享的几何等价/开洞归一化工具（依赖 numpy、scipy） |
+| `score002.py` | 评分器：语义占用点云的对称覆盖 F1，无实例匹配；也可提取参考点云/准备洞口数据 |
+
+## 运行评分
+
+评分脚本按通用命名引用同目录文件，与本仓的 `002` 后缀命名不一致，
+运行前先在本地做两份改名副本（已写入 `.gitignore`，不会误提交）：
+
+```bash
+pip install -r requirements.txt
+cp fairness002.py fairness.py
+cp apertures002.npz apertures.npz
+
+python3 score002.py --submission model.ifc --reference clouds002.npz --out out/
+# 结果：out/reward.json（总分）与 out/score_details.json（明细）
+```
+
+其它模式（见 `score002.py` 的 `main()`）：
+
+```bash
+# 从参考 IFC 提取占用点云到 --reference 路径
+python3 score002.py --extract reference.ifc --reference clouds002.npz
+# 为参考模型准备洞口数据（写到参考点云同目录的 apertures.npz）
+python3 score002.py --prepare-apertures reference.ifc --reference clouds002.npz
+```
+
+评分时还会在参考点云同目录查找可选文件：`grid-origin.json`、
+`guard-zones.json`、`optional-volumes.npz`、`drawing-alternatives.npz`，
+不存在则按默认处理。
+
+## 数据体积说明
+
+本仓二进制数据合计约 85 MB，直接存放在 Git 历史中，克隆较慢。
+后续若继续新增任务数据，建议迁移到 Git LFS 或 Release 附件，
+并只在仓库里保留代码与说明；迁移涉及历史处理，需要仓库主人确认后再做。
+
+## 许可证
+
+尚未声明许可证。在补充之前，默认保留所有权利。
