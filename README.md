@@ -1,5 +1,9 @@
 # cad2bim-task002
 
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/p6CyM8mGBB" width="100%" alt="分层悬浮的冷蓝点云，其中一层局部泛绿光">
+</p>
+
 CAD → IFC 任务 002 的数据与评分快照：输入图纸、参考占用点云，
 以及与其它同类任务共享的几何公平性工具和评分脚本。
 这是任务工作区快照，不是稳定发布的工具。
